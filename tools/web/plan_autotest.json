@@ -1,0 +1,25 @@
+{
+  "timeout": 900000,
+  "steps": [
+    {"until": "shot tests ", "timeout": 600000},
+    {"shot": "tests"},
+    {"until": "shot scene1 ", "timeout": 180000},
+    {"shot": "scene1"},
+    {"until": "shot scene2 ", "timeout": 180000},
+    {"shot": "scene2"},
+    {"until": "shot scene3 ", "timeout": 180000},
+    {"shot": "scene3"},
+    {"until": "shot scene4 ", "timeout": 180000},
+    {"shot": "scene4"},
+    {"until": "shot scene5 ", "timeout": 180000},
+    {"shot": "scene5"},
+    {"until": "shot scene6 ", "timeout": 180000},
+    {"shot": "scene6"},
+    {"until": "shot scene7 ", "timeout": 180000},
+    {"shot": "scene7"},
+    {"until": "shot scene8 ", "timeout": 180000},
+    {"shot": "scene8"},
+    {"until": "RESULT=", "timeout": 600000},
+    {"shot": "benchmark"}
+  ]
+}

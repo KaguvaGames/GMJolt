@@ -1,0 +1,10 @@
+# build trees
+**/source/out/
+**/source/build/
+output/
+# binaries built by CMake into the extension folder
+source/GMJolt_gml/extensions/GMJolt/*.pdb
+source/GMJolt_gml/extensions/GMJolt/*.lib
+source/GMJolt_gml/extensions/GMJolt/*.exp
+.DS_Store
+_work/

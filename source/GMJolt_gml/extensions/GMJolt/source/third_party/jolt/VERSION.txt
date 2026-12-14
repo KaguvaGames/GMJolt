@@ -1,0 +1,4 @@
+Jolt Physics 5.7.0 (MIT licence, Copyright 2021 Jorrit Rouwe)
+https://github.com/jrouwe/JoltPhysics/archive/refs/tags/v5.7.0.tar.gz
+sha256 9a0a405f2375dc4bd9f72486c56e1cbc7794c6a62e42fc48fadea45dfc93dacc
+Unmodified. Left out: Compute, Shaders, Renderer, Physics/Hair and the .cpp files of ObjectStream (but SerializableObject.cpp), which GMJolt does not use.

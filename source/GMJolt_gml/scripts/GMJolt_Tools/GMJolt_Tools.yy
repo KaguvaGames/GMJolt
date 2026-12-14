@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMJolt_Tools",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMJolt_Tools",
+  "parent":{"name":"GMJolt","path":"folders/GMJolt.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
