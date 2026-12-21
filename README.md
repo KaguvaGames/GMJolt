@@ -98,6 +98,11 @@ extgen makes the glue code. Edit `tools/make_spec.py` and `source/src`, then run
 
 Jolt is in `source/third_party/jolt`, unchanged. Where it came from, and its checksum, is in `VERSION.txt` there.
 
+## Support
+
+GMJolt is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
+
 ## Licences
 
 GMJolt: free to use, also in games you sell. Your game's credits must say "Uses GMJolt by Kaguva Games". See [LICENSE](LICENSE).
