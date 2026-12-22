@@ -19,6 +19,8 @@ Made by page 3 of the demo (`scr_jt_bench`), in GameMaker's VM, runtime 2024.14.
 
 The Windows PC did builds for other projects meanwhile; plain GML was 20 times slower on it than on the Mac too. In the Ubuntu machine that runs inside it the numbers were twice as large again, so they are left out.
 
+On a real Pixel 9 (2026-12-22): 500 boxes 1.5 ms, 2000 boxes 9.7 ms (4.3 with 4 threads), 1000 matrices in one call 0.17 ms against 77 ms one call at a time, 1000 rays in one call 0.53 ms against 81 ms, rollback of 8 steps 21 ms.
+
 What this says:
 
 - **Ask for everything at once.** A call for each body is what costs, not the physics: on Android one call takes 0.08 to 0.3 ms, so 100 of them are half a frame. One call brings the matrices of 1000 bodies in a tenth of a millisecond.

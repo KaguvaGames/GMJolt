@@ -43,8 +43,8 @@ Instances can follow their bodies instead: `jolt_world_sync(world)` sets `x, y, 
 | Windows x64 | self-test, demo | a processor without SSE4.2 |
 | macOS | self-test and demo on an M1 | Intel Macs (the library has both) |
 | Linux x64 | self-test in an Ubuntu 24.04 virtual machine, library built for 22.04 | |
-| HTML5 | self-test, and the demo played with keys and mouse, in Edge | Firefox, Safari, phones |
-| Android | self-test and demo in an Android 15 emulator, arm64 | a real phone; the 32-bit and x86_64 libraries are only built |
+| HTML5 | self-test, and the demo played with keys and mouse, in Edge | Firefox, Safari, phone browsers |
+| Android | self-test on a real Pixel 9 (Android 17), 468 checks, same hash, in 36 s; self-test and demo in an Android 15 emulator, arm64 | other phones; the 32-bit and x86_64 libraries are only built |
 | iOS 15 and later | self-test on a real iPhone 13 (iOS 27.2), 468 checks, same hash, and in the simulator | older iPhones |
 
 All of it in GameMaker's VM, runtime 2024.14.4.268; YYC was not tried. The C++ tests also pass under the address, undefined behaviour and thread sanitizers.
