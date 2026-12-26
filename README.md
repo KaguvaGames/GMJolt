@@ -34,6 +34,20 @@ jolt_shader_end();
 
 Instances can follow their bodies instead: `jolt_world_sync(world)` sets `x, y, z, rx, ry, rz` of all that moved. **[The guide](docs/GUIDE.md)** explains the rest: axes, units and angles first.
 
+## When to use it
+
+**A good choice for:**
+
+- 3D games with falling boxes, cars, ragdolls, ropes or cloth, which GameMaker's own 2D physics can't do.
+- 3D characters that climb steps, ride on lifts and push crates.
+- Online games with rollback: the physics can be saved and restored, and every tested platform gave the same result.
+
+**Better with something else:**
+
+- 2D games: GMBox2D3 is made for them, and GameMaker's built-in physics needs no extension.
+- A player who only walks through a 3D level made of boxes: the walker in GMTrenchBroom does it in plain GML.
+- Web games where every KB counts: it adds 530 KB to the download, and phone browsers were not tested.
+
 ## Status
 
 2026-12-13. The self-test makes 468 checks and ends with a hash of a world with boxes, a character, a car, a ragdoll and cloth; it was the same on every platform below.
