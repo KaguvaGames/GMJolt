@@ -2,8 +2,13 @@
 if (!jolt_is_ready()) exit; // a browser that loads the WebAssembly part late
 if (!autotest)
 {
-    for (var _i = 0; _i < 3; _i++) if (keyboard_check_pressed(vk_f1 + _i)) open_page(_i);
-    if (mouse_check_button_pressed(mb_left) && device_mouse_y_to_gui(0) < 44) open_page(clamp(device_mouse_x_to_gui(0) div (DEMO_W / 3), 0, 2));
+    for (var _i = 0; _i < 4; _i++) if (keyboard_check_pressed(vk_f1 + _i)) open_page(tabs[_i]);
+    if (mouse_check_button_pressed(mb_left) && device_mouse_y_to_gui(0) < 44) open_page(tabs[clamp(device_mouse_x_to_gui(0) div (DEMO_W / 4), 0, 3)]);
+    if (page == 3 && !record)
+    {
+        if (keyboard_check_pressed(ord("N"))) { show_kind = 1 - show_kind; open_page(3); }
+        if (keyboard_check_pressed(ord("R"))) open_page(3);
+    }
 }
 else
 {
@@ -22,9 +27,24 @@ else
         }
         if (frames == when + 2) { shots++; frames = 0; _over = shots >= DEMO_SHOTS; }
     }
+    if (page == 3)
+    {
+        // a picture in the middle of each scene (early in a browser: without a graphics card it draws less than one a second)
+        var _when = os_browser == browser_not_a_browser ? 300 : 20;
+        if (frames == _when)
+        {
+            shot = $"show{show_kind + 1}";
+            if (os_browser != browser_not_a_browser) still = 30;
+        }
+        if (frames == _when + 2)
+        {
+            if (show_kind == 0) { show_kind = 1; frames = 0; open_page(3); }
+            else { show_kind = 0; _over = true; }
+        }
+    }
     if (_over)
     {
-        if (page > 0)
+        if (page == 1 || page == 2)
         {
             if (!hold) { hold = true; shot = page == 1 ? "tests" : "benchmark"; exit; } // one more frame for the picture
             hold = false;

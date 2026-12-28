@@ -1,5 +1,7 @@
 # GMJolt
 
+![A castle of 2,799 bricks under fire, in the demo](docs/castle.jpg)
+
 3D physics for GameMaker: [Jolt Physics](https://github.com/jrouwe/JoltPhysics) 5.7.0, the engine of Horizon Forbidden West and Death Stranding 2. Every function starts with `jolt_`.
 
 - **Bodies:** static, kinematic and dynamic; boxes, balls, capsules, cylinders, cones, convex hulls, triangle meshes, height fields, worlds of blocks and compounds, from buffers and vertex buffers.
@@ -94,7 +96,9 @@ The extensions `GMJolt` and `ExtensionCore`, the scripts `GMJolt_API`, `GMJolt_T
 
 ## Demo
 
-[source/GMJolt_gml/GMJolt.yyp](source/GMJolt_gml/GMJolt.yyp): F1 a playground with a wall, a hanging bridge, a lift, a wrecking ball, a car, ragdolls, cloth and a character; F2 the self-test, F3 the benchmark.
+[source/GMJolt_gml/GMJolt.yyp](source/GMJolt_gml/GMJolt.yyp): F1 the showcase: 2,304 dominoes that fall in a spiral, and a castle of 2,799 bricks to shoot at (N changes the scene, R starts it again); F2 a playground with a wall, a hanging bridge, a lift, a wrecking ball, a car, ragdolls, cloth and a character; F3 the self-test, F4 the benchmark.
+On a Mac mini M1 the physics of the falling castle takes 6.1 ms or less in 95 of 100 frames. Its look is the shader `shd_jt_show`, part of the demo: copy it if you like it.
+`GMJOLT_SHOW=1` saves both scenes as pictures, 30 for each second, in the folder `show` of the save folder.
 
 `GMJOLT_AUTOTEST=1`, the argument `-autotest`, or `?autotest=1` in a browser runs everything, writes `gmjolt_autotest_log.txt` and pictures to the save folder, and quits. The log ends with `RESULT=PASS` or
 `RESULT=FAIL`.

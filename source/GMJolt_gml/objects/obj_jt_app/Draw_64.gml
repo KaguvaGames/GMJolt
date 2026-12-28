@@ -1,8 +1,9 @@
 if (scene != undefined) scene.draw();
-for (var _i = 0; _i < 3; _i++)
+if (record) exit;
+for (var _i = 0; _i < 4; _i++)
 {
-    var _w = DEMO_W / 3, _x = _i * _w;
-    draw_set_color(_i == page ? #2f6f8f : #26313d);
+    var _w = DEMO_W / 4, _x = _i * _w;
+    draw_set_color(tabs[_i] == page ? #2f6f8f : #26313d);
     draw_rectangle(_x + 2, 4, _x + _w - 3, 40, false);
     demo_text(_x + 14, 13, names[_i]);
 }
