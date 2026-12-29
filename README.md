@@ -118,10 +118,10 @@ Jolt is in `source/third_party/jolt`, unchanged. Where it came from, and its che
 
 ## Support
 
-GMJolt is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMJolt is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licences
 
-GMJolt: free to use, also in games you sell. Your game's credits must say "Uses GMJolt by Kaguva Games". See [LICENSE](LICENSE).
+GMJolt: free to use, also in games you sell. Your game's credits must say "Uses GMJolt by Kaguva". See [LICENSE](LICENSE).
 Jolt Physics: MIT, © 2021 Jorrit Rouwe; its text is in the same file. Ship Jolt's with your game.
