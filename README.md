@@ -59,7 +59,7 @@ Instances can follow their bodies instead: `jolt_world_sync(world)` sets `x, y, 
 | Windows x64 | self-test, demo | a processor without SSE4.2 |
 | macOS | self-test and demo on an M1 | Intel Macs (the library has both) |
 | Linux x64 | self-test in an Ubuntu 24.04 virtual machine, library built for 22.04 | |
-| HTML5 | self-test, and the demo played with keys and mouse, in Edge | Firefox, Safari, phone browsers |
+| HTML5 | self-test (468 passed, 0 failed, 2026-12-31), and the demo played with keys and mouse, in Edge: all ten pages of the showcase in the simple and the quick look, no script or shader errors | Firefox, Safari, phone browsers |
 | Android | self-test on a real Pixel 9 (Android 17), 468 checks, same hash, in 36 s; self-test and demo in an Android 15 emulator, arm64 | other phones; the 32-bit and x86_64 libraries are only built |
 | iOS 15 and later | self-test on a real iPhone 13 (iOS 27.2), 468 checks, same hash, and in the simulator | older iPhones |
 
@@ -96,14 +96,41 @@ The extensions `GMJolt` and `ExtensionCore`, the scripts `GMJolt_API`, `GMJolt_T
 
 ## Demo
 
-[source/GMJolt_gml/GMJolt.yyp](source/GMJolt_gml/GMJolt.yyp): F1 the showcase: 2,304 dominoes that fall in a spiral, and a castle of 2,799 bricks to shoot at (N changes the scene, R starts it again); F2 a playground with a wall, a hanging bridge, a lift, a wrecking ball, a car, ragdolls, cloth and a character; F3 the self-test, F4 the benchmark.
-On a Mac mini M1 the physics of the falling castle takes 6.1 ms or less in 95 of 100 frames. Its look is the shader `shd_jt_show`, part of the demo: copy it if you like it.
-`GMJOLT_SHOW=1` saves both scenes as pictures, 30 for each second, in the folder `show` of the save folder.
+[source/GMJolt_gml/GMJolt.yyp](source/GMJolt_gml/GMJolt.yyp): F1 the showcase, ten pages (N or the lower right corner: the next one, P: the one before, R: start again, Q: another look); F2 a playground with a wall, a hanging bridge, a lift, a wrecking ball, a car, ragdolls, cloth and a character; F3 the self-test, F4 the benchmark.
+
+| Page | What it shows | Play |
+| --- | --- | --- |
+| Dominoes, Castle | 2,304 dominoes in a spiral; 2,799 bricks to shoot at | click: shoot |
+| Race | a vehicle with an engine and wheels jumps through a wall of blocks | arrows or touch: drive, space: hand brake |
+| Rope bridge | constraints with a `BreakForce`: it swings, carries marbles, and breaks | space: push, click: an iron ball |
+| Stairs | ragdolls: wooden figures | click: one more figure |
+| Soft things | soft bodies: cloth, a balloon, jelly | click: a marble |
+| Robot | a character that climbs steps, rides a lift and pushes crates | arrows or touch: walk, space: jump |
+| Marble machine | hinges with a motor, gears, a pulley, a pendulum | space: let the pendulum go, click: a marble |
+| Ten thousand | 10,164 balls at once (2,016 on phones and in browsers) | click: a blast |
+| Two worlds | two worlds that stay equal to the last bit, wound back with saved states | space: a ball in both, hold B or touch the left side: back in time |
+
+On a Mac mini M1 the physics of the falling castle takes 6.1 ms or less in 95 of 100 frames. The look of the first two pages is the shader `shd_jt_show`, that of the others `shd_jt_toy` and `shd_jt_lens` (with a `_live` and a `_simple` copy) and the script `scr_jt_kit`, all part of the demo: copy them if you like them.
+
+The showcase has three looks, and Q changes between them. It never changes by itself: below 25 frames a second it only says that Q has a simpler one.
+
+| Look | What it draws | Mac mini M1 | PC with an Intel HD Graphics 630 |
+| --- | --- | --- | --- |
+| Quick (at the start) | soft shadows, blur in the distance | 40 to 60 fps, ten thousand 20 | 9 to 28 fps, ten thousand 5 |
+| Simple (at the start on phones and in browsers) | fewer samples for shadows and mirrors, smaller shadow maps, no blur | 50 to 60 fps, ten thousand 25 | 28 to 60 fps, dominoes 14, castle 17, ten thousand 6 |
+| Full | more samples for each pixel, for a fast graphics card and for films | not playable: about 1 picture a second at 1920 x 1080 | not measured |
+
+In Edge on the same Intel HD Graphics 630 the simple look had 48 to 61 fps in the race, the bridge, the soft things and the marble machine, 33 on the stairs, 20 to 52 with the robot, about 30 with the dominoes,
+18 to 32 with the 2,016 balls, 16 to 18 with the two worlds and 12 to 14 in the falling castle (2026-12-31, one look at each).
+
+`GMJOLT_SHOW=1` saves the first two pages as pictures, 30 for each second, in the folder `show` of the save folder. `GMJOLT_FILM=<page from 0>:<first frame>:<last frame>:1` saves any page
+at 1920 x 1080, 60 for each second, in the folder `film`. It uses the full look and is not real time: the physics moves on 1/60 s for each picture. In a film a script plays (it drives
+the car, walks the robot, drops the figures and shoots), the race, the bridge and the castle have moments in slow motion, and the dominoes run at 1.9 times their real speed.
 
 `GMJOLT_AUTOTEST=1`, the argument `-autotest`, or `?autotest=1` in a browser runs everything, writes `gmjolt_autotest_log.txt` and pictures to the save folder, and quits. The log ends with `RESULT=PASS` or
 `RESULT=FAIL`.
 
-- Windows: `tools/windows/jt_task.ps1`. macOS: `bash tools/mac/jt_run_mac.sh`. HTML5: `bash tools/web/run_web.sh`. Android: `tools/windows/jt_apk.ps1 -Autotest`.
+- Windows: `tools/windows/jt_task.ps1`. macOS: `bash tools/mac/jt_run_mac.sh`. HTML5: `bash tools/web/run_web.sh`. With `QUERY= JT_GPU=1 PLAN=tools/web/plan_pages.json` before it, it plays all ten pages in two looks on the graphics card, with a picture of each. Android: `tools/windows/jt_apk.ps1 -Autotest`.
 - C++ alone, with the address, undefined behaviour and thread sanitizers: `tests/run.sh`.
 
 ## Building

@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_jt_toy",
+  "name":"shd_jt_toy",
+  "parent":{"name":"Demo/Scripts","path":"folders/Demo/Scripts.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_jt_lens_live",
+  "name":"shd_jt_lens_live",
+  "parent":{"name":"Demo/Scripts","path":"folders/Demo/Scripts.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

@@ -1,5 +1,13 @@
 if (scene != undefined) scene.draw();
 if (record) exit;
+if (page == 3)
+{
+    demo_text(24, DEMO_H - 40, "< P", #e8d5b0, 1.4);
+    demo_text(DEMO_W - 150, DEMO_H - 40, "next: N >", #e8d5b0, 1.4);
+    demo_text(DEMO_W / 2 - 60, DEMO_H - 40, $"{show_kind + 1} / {array_length(shows)}  {shows[show_kind]}", #e8d5b0, 1.4);
+    if (!demo_small()) demo_text(DEMO_W - 190, 56, $"Q: look ({looks[global.jt_look]})", #e8d5b0);
+    if (slow > 3 && global.jt_look > 0) demo_text(DEMO_W / 2 - 170, 86, "Slow on this computer? Press Q for the simple look", c_white, 1.2);
+}
 for (var _i = 0; _i < 4; _i++)
 {
     var _w = DEMO_W / 4, _x = _i * _w;

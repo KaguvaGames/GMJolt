@@ -8,7 +8,8 @@
 //   {"click": [x, y]}                       mouse click (CSS pixels)
 //   {"shot": "name"}                        screenshot -> name.png
 //   {"until": "text", "timeout": ms}        wait until a console line contains text
-// Writes <outdir>/console.txt.
+// Writes <outdir>/console.txt. JT_GPU=1: draws with the computer's graphics card instead of in software. An error window of
+// the game is closed and written down as [dialog].
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -20,7 +21,7 @@ const port = 9340 + Math.floor(Math.random() * 50);
 const profile = path.join(out, "profile_" + Date.now());
 const edge = spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", [
   "--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--guest", "--disable-sync",
-  "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--mute-audio", "--window-size=1280,720", "about:blank"],
+  ...(process.env.JT_GPU ? ["--use-angle=d3d11", "--ignore-gpu-blocklist"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]), "--mute-audio", "--window-size=1280,720", "about:blank"],
   { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const logs = [];
@@ -40,6 +41,8 @@ ws.addEventListener("message", (m) => {
   if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); }
   if (msg.method === "Runtime.consoleAPICalled")
     logs.push(`[${msg.params.type}] ` + msg.params.args.map((a) => a.value ?? a.description ?? "").join(" "));
+  if (msg.method === "Page.javascriptDialogOpening") { logs.push("[dialog] " + msg.params.message); send("Page.handleJavaScriptDialog", { accept: true }); }
+  if (msg.method === "Log.entryAdded") logs.push(`[log ${msg.params.entry.level}] ${msg.params.entry.text}`); // WebGL's complaints
   if (msg.method === "Runtime.exceptionThrown")
     logs.push("[exception] " + (msg.params.exceptionDetails.exception?.description || msg.params.exceptionDetails.text));
 });
@@ -70,7 +73,7 @@ async function run(steps) {
   }
 }
 
-await send("Runtime.enable"); await send("Page.enable");
+await send("Runtime.enable"); await send("Page.enable"); await send("Log.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
 await run(plan.pre || []);
 await send("Page.navigate", { url });
